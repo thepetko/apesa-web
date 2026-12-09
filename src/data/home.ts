@@ -122,11 +122,11 @@ export const programs: Program[] = [
 ];
 
 export const areas = [
-  { label: 'Duševné zdravie a wellbeing', href: 'https://www.apesa.sk/du%C5%A1evn%C3%A9-zdravie-wellbeing' },
-  { label: 'Podpora rodiny', href: 'https://www.apesa.sk/podpora-rodiny' },
-  { label: 'Komunitné a voľnočasové aktivity', href: 'https://www.apesa.sk/komunitn%C3%A9-a-vo%C4%BEno%C4%8Dasov%C3%A9-aktivity' },
-  { label: 'Spolupráca odborníkov', href: 'https://www.apesa.sk/spolupr%C3%A1ca-odborn%C3%ADkov' },
-  { label: 'Rozvoj zručností a kreativita', href: 'https://www.apesa.sk/rozvoj-zru%C4%8Dnost%C3%AD-kreativita' },
+  { icon: 'wellbeing' as const, label: 'Duševné zdravie a wellbeing', href: 'https://www.apesa.sk/du%C5%A1evn%C3%A9-zdravie-wellbeing' },
+  { icon: 'family' as const, label: 'Podpora rodiny', href: 'https://www.apesa.sk/podpora-rodiny' },
+  { icon: 'community' as const, label: 'Komunitné a voľnočasové aktivity', href: 'https://www.apesa.sk/komunitn%C3%A9-a-vo%C4%BEno%C4%8Dasov%C3%A9-aktivity' },
+  { icon: 'collaboration' as const, label: 'Spolupráca odborníkov', href: 'https://www.apesa.sk/spolupr%C3%A1ca-odborn%C3%ADkov' },
+  { icon: 'creativity' as const, label: 'Rozvoj zručností a kreativita', href: 'https://www.apesa.sk/rozvoj-zru%C4%8Dnost%C3%AD-kreativita' },
 ];
 
 export const emailLink = (subject: string) => `mailto:${organization.email}?subject=${encodeURIComponent(subject)}`;

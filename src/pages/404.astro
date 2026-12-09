@@ -1,0 +1,14 @@
+---
+import WebsiteLayout from '../layouts/WebsiteLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import { base } from '../data/website';
+import { organization } from '../data/website';
+---
+<WebsiteLayout title="Stránka sa nenašla" description="Vráťte sa na úvod APESA a vyberte si vzdelávanie alebo kontaktujte združenie." showContact={false}>
+  <div class="not-found concept-shell">
+    <h1>Táto stránka sa nenašla.</h1>
+    <p>Odkaz už nemusí byť aktuálny alebo je v adrese preklep. Vzdelávanie a ďalšie informácie nájdete na úvodnej stránke.</p>
+    <a class="concept-button" href={base}>Prejsť na úvod<Arrow /></a>
+    <p id="kontakt" tabindex="-1">Potrebujete pomôcť? <a href={`mailto:${organization.email}`}>{organization.email}</a></p>
+  </div>
+</WebsiteLayout>

@@ -1,0 +1,85 @@
+{
+  "page": {
+    "title": "Môj psík Azor dáva pozor!",
+    "description": "Vzdelávanie školiteľov programu, v ktorom deti rozvíjajú pozornosť, pamäť a sebareguláciu prostredníctvom hry na trénerov plyšového psíka.",
+    "audience": "Vzdelávanie školiteľov"
+  },
+  "facts": [
+    {
+      "value": "5 – 7 rokov",
+      "label": "Vek detí v programe"
+    },
+    {
+      "value": "8 týždňov",
+      "label": "Trvanie programu pre deti"
+    },
+    {
+      "value": "Škôlka aj domov",
+      "label": "Prepojenie hry a učenia"
+    }
+  ],
+  "training": {
+    "title": "Chcete pracovať s Azorom?",
+    "text": "Školenie organizuje APESA, odborný garant a realizátor programu.",
+    "audience": "Pre odborných zamestnancov CPP a SCPP, pedagógov a odborných zamestnancov materských škôl aj škôl spolupracujúcich s MŠ.",
+    "content": "Prejdete si východiská rozvoja exekutívnych funkcií a štruktúru programu. Vyskúšate si rolovú a tematickú hru, pohybové aktivity a prácu so stimulačnými pracovnými listami.",
+    "practice": "Súčasťou je aj príprava úvodných stretnutí s pedagógmi a rodičmi, vedenie rodičovských konzultácií a priestor na otázky zo svojej praxe.",
+    "author": "Autorkou programu je PhDr. Jana Olíková.",
+    "authorBio": "Poradenská psychologička, lektorka a supervízorka. Venuje sa diagnostike, poradenstvu a práci s deťmi a dospievajúcimi, spolupráci s rodičmi a vzdelávaniu odborníkov.",
+    "authorHref": "https://azordavapozor.sk/lektori/",
+    "programme": "Deti trénujú plyšového psíka a učia sa aj z chýb. Na spoločnú hru v škôlke nadväzujú aktivity s rodičmi doma.",
+    "suitability": "Program je aj pre deti bez ťažkostí so sústredením. Podporuje zodpovednosť, organizáciu práce a dôveru vo vlastné schopnosti.",
+    "materials": "Plyšový psík a autorské pracovné listy patria do metodiky programu. Používanie materiálov sa riadi licenciou programu.",
+    "licenseHref": "https://azordavapozor.sk/ochrana-autorskeho-obsahu-a-licencia-programu/",
+    "support": "Po školení máte k dispozícii online mentoring a supervíznu podporu pri zavádzaní programu.",
+    "equipment": [
+      "Podrobná trénerská príručka a jedna kompletná detská sada ako ukážka na stretnutie s rodičmi.",
+      "Materiály na priestorové bludiská a vyhľadávanie symbolov: 10 pásov po 4 metre.",
+      "Tri typy kociek so vzormi, pomôcky na pamäťové tréningy a opakovateľne použiteľné textilné podložky.",
+      "Píšťalky, magické lupy, prekážkové trasy a Psíkoland: banery, plachty a zipline pre psíkov.",
+      "Motivačné pečiatky, dva veľké trénerské plyšové psíky a štyri malé šteniatka."
+    ]
+  },
+  "event": {
+    "startDate": "2027-01-28",
+    "endDate": "2027-01-29",
+    "venue": "Nervuška-Arte",
+    "address": "Borská 6, Bratislava",
+    "mapHref": "https://maps.app.goo.gl/YTtn8oASmTgLiWPr8",
+    "schedule": [
+      {
+        "day": "Štvrtok",
+        "hours": "9:00 – 17:00"
+      },
+      {
+        "day": "Piatok",
+        "hours": "8:30 – 14:30"
+      }
+    ],
+    "registrationHref": "https://forms.gle/y5dBLPFrjS9Y38Qa7",
+    "email": "azordavapozor@gmail.com",
+    "completePrice": 450,
+    "earlyPrice": 405,
+    "earlyDeadline": "2026-12-31",
+    "trainingPrice": 150,
+    "pairPrice": 130,
+    "status": "open",
+    "city": "Bratislava",
+    "earlyEnabled": true
+  },
+  "lead": "Deti učia psíka. A pritom sa učia samy.",
+  "photos": {
+    "programme": {
+      "src": "src/assets/azor-materials.jpg",
+      "alt": "Dieťa pracuje s pracovným listom a plyšovým psíkom v programe Azor."
+    },
+    "author": {
+      "src": "src/assets/jana-olikova.jpg",
+      "alt": "PhDr. Jana Olíková, autorka programu Azor."
+    }
+  },
+  "heading": {
+    "line": "Môj psík Azor",
+    "emphasis": "dáva pozor!"
+  }
+}

@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import '../styles/concepts.css';
+import '../styles/website.css';
+import Header from '../components/Header.astro';
+import Contact from '../components/Contact.astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-original.png';
+import Arrow from '../components/Arrow.astro';
+import EventBehaviour from '../components/EventBehaviour.astro';
+import { organization } from '../data/website';
+import { base, siteNavigation, programHref, website } from '../data/website';
+interface Props { title: string; description: string; educationDetail?: boolean; showContact?: boolean; }
+const { title, description, educationDetail = false, showContact = true } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname.replace(/\/404\/?$/, '/404.html'), Astro.site);
+const shareImage = new URL(logo.src, Astro.site);
+---
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sk_SK" />
+    <meta property="og:site_name" content="APESA" />
+    <meta property="og:title" content={`${title} | APESA`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content="APESA — občianske združenie" />
+    <meta property="og:image:width" content={String(logo.width)} />
+    <meta property="og:image:height" content={String(logo.height)} />
+    <meta name="theme-color" content="#0048BC" />
+    <title>{title} | APESA</title>
+    <link rel="icon" href={`${base}favicon.png`} type="image/png" />
+    <link rel="preload" href={`${base}fonts/nunito-800.woff2`} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="concept concept-b website">
+    <!-- THESIS: Priestor pre učenie — rozvinutie schváleného návrhu B pre výber vzdelávania.
+    OWN-WORLD: Nunito Sans, pôvodné logo, modrá #0048BC, korálové výzvy, mentolový praktický obsah; skutočné fotografie zo školení.
+    STORY: Úvod ukáže dve oblasti; Azor má potvrdené školenie s prihláškou, tínedžerské vzdelávanie prijíma záujem bez nového termínu.
+    FIRST VIEWPORT: B zachováva modrú plochu, veľký ľavý nadpis a CTA, vpravo vrstvené fotografie. Detaily používajú rovnakú hierarchiu a menší fotografický úvod.
+    FORM: Established-world extension, selected-b-2026-11-27. Úvod, dva programy a spoločná stránka združenia.
+    FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md -->
+    <EventBehaviour />
+    <a class="skip-link" href="#hlavny-obsah">Preskočiť na obsah</a>
+    <Header items={siteNavigation} homeHref={base} />
+    <main id="hlavny-obsah" tabindex="-1"><slot />{showContact && <Contact compact={educationDetail} />}</main>
+    <footer class="website-footer">
+      <div class="concept-shell">
+        <div class="footer-main">
+          <a class="footer-brand" href={base} aria-label="APESA — úvod"><Image src={logo} alt="APESA, občianske združenie" width={140} widths={[140, 280]} sizes="140px" format="webp" loading="lazy" /></a>
+          <nav aria-labelledby="footer-education"><h2 id="footer-education">Vzdelávanie</h2><a href={programHref('azor')}>Školenie Azora<Arrow /></a><a href={programHref('tinedzerske-skupiny')}>Tínedžerské skupiny<Arrow /></a></nav>
+          <nav aria-labelledby="footer-organization"><h2 id="footer-organization">Združenie</h2><a href={organization.calendar}>Kalendár aktivít<Arrow diagonal /></a><a href={website.about.transparency}>Transparentnosť a údaje<Arrow /></a></nav>
+        </div>
+        <div class="footer-bottom"><p>{organization.legalName}<br />IČO: {organization.ico} · DIČ: {organization.dic}</p><p class="preview-note">Pracovný náhľad webu APESA.</p></div>
+      </div>
+    </footer>
+  </body>
+</html>

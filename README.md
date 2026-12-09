@@ -1,40 +1,39 @@
-# APESA — dva návrhy nového webu
+# APESA — pracovný náhľad webu
 
-Funkčné návrhy na vizuálne posúdenie organizáciou. Obsahujú úvod, ponuku programu Azor, nadväznosť na vzdelávanie k vedeniu tínedžerských skupín a kontakt.
+Štyri obsahové stránky v schválenom smere B a bezpečná ukážka úpravy obsahu.
 
-- **Návrh A — Blízko praxe:** https://thepetko.github.io/apesa-web/navrhy/a/
-- **Návrh B — Priestor pre učenie:** https://thepetko.github.io/apesa-web/navrhy/b/
+- [Web](https://thepetko.github.io/apesa-web/)
+- [Vyskúšať editor s náhľadom](https://thepetko.github.io/apesa-web/editor/)
 
-Hlavný odkaz https://thepetko.github.io/apesa-web/ otvorí návrh A. Horná lišta prepína oba smery. Nejde o finálny web organizácie. Fotografia úvodu je dočasná AI ilustrácia a je tak označená; fotografie programu Azor pochádzajú z jeho webu. Zdrojové odkazy sú v ASSETS.md.
+## Ako vyskúšať editor
 
-## Lokálne spustenie
+1. Vyberte stránku a kliknite na jej časť v náhľade alebo použite výber sekcie.
+2. Upravte nadpis, text, fotografiu alebo údaje školenia. Zmenu vidíte hneď vedľa.
+3. Kliknite na **Uložiť skúšku**. Úpravy zostanú iba v tomto prehliadači a na tomto zariadení. Verejný web ani zdrojové súbory sa nemenia.
+4. Cez **Stiahnuť moje zmeny** získate textový súbor s pripomienkami. Vlastnú fotografiu pošlite osobitne.
+5. **Vrátiť pôvodný obsah** po potvrdení zruší vaše skúšobné úpravy.
 
-Node.js 24, npm. Astro 7.4.12, TypeScript a CSS; statický web bez Reactu a externých fontov.
+Na mobile sa medzi obsahom a náhľadom prepína. Zmazanie dát prehliadača odstráni uloženú skúšku. Bez dostupného úložiska možno zmeny stiahnuť. Editor nemá prihlásenie ani spoločné online ukladanie; nejde o verejne prístupnú administráciu. Do náhľadu nevkladajte osobné údaje účastníkov. Prihlášky zostávajú v existujúcom externom formulári alebo e-maile.
+
+## Vývoj
+
+Node.js 24, Astro, TypeScript, bežné CSS. Fonty a obrázky sa načítavajú lokálne.
 
 ```sh
 npm ci
 npm run dev
-```
-
-Lokálna adresa: http://127.0.0.1:4321/apesa-web/
-
-```sh
 npm run check
+npm test
 npm run build
-npm run preview
+npm run verify:output
 ```
 
-## Úprava obsahu
+Lokálne: http://127.0.0.1:4321/apesa-web/ a `/apesa-web/editor/`. Obsah je v `src/content/*.json`, pravidlá v `src/data/schema.ts`, rozhranie skúšobného editora v `src/editor` a `src/pages/editor.astro`.
 
-- `src/data/concepts.ts`: texty porovnávacích návrhov a údaje programu Azor.
-- `src/data/home.ts`: kontakty APESA a existujúca ponuka vzdelávania.
-- `src/pages/navrhy/[variant].astro`: rozloženie návrhov A/B.
-- `src/styles/concepts.css`: vzhľad a responzívne pravidlá.
-- `src/assets`: pôvodné logo a použité fotografie; Astro pri zostavení vytvára responzívne WebP varianty.
-- `public/fonts`: lokálne fonty Nunito Sans a licencia OFL.
+Pôvodný Decap CMS zostáva ako lokálny vývojový nástroj (`npm run editor`, `/apesa-web/admin/`). Jeho proxy je viazaná na 127.0.0.1; do statického zostavenia sa administrácia ani Decap nedostanú. Pred online zapojením potrebuje samostatnú kontrolu závislostí, autentifikáciu a schválený spôsob publikovania. Skúšobný editor na GitHub Pages používa vlastné jednoduché rozhranie a úložisko prehliadača, nie Decap backend.
 
-## Publikovanie
+Push do `main` spustí kontrolu typov, testy, zostavenie a GitHub Pages. Produkčná doména APESA sa tým nemení. Pracovné stránky majú `noindex, nofollow`; odkaz je verejný, nie chránený heslom.
 
-GitHub Pages cez `.github/workflows/deploy.yml`. Každý push do `main` spustí kontrolu typov, zostavenie a nasadenie. Nastavenie `site` a `base` v `astro.config.mjs` zodpovedá projektovej adrese `/apesa-web/` podľa [oficiálneho návodu Astro](https://docs.astro.build/en/guides/deploy/github/).
+## Historické porovnanie
 
-Všetky stránky majú `noindex, nofollow`; je to pokyn pre vyhľadávače, nie ochrana prístupu. Náhľad je dostupný cez verejný odkaz. Obsah formulára sa neodosiela: tlačidlá záujmu otvoria e-mailový klient s adresou APESA a predmetom programu.
+Pôvodné ukážky zostávajú zachované mimo hlavnej navigácie: [A](https://thepetko.github.io/apesa-web/navrhy/a/) a [B](https://thepetko.github.io/apesa-web/navrhy/b/). Aktuálny úvod rozvíja schválené B. Zdroje fotografií sú v [ASSETS.md](ASSETS.md).

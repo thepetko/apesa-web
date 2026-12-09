@@ -1,0 +1,19 @@
+<script>
+  import {eventState, eventMessages, type EventTiming} from '../data/event-state';
+  function refreshEvents() {
+    document.querySelectorAll<HTMLElement>('[data-event]').forEach(root => {
+      const event: EventTiming = JSON.parse(root.dataset.event ?? '{}');
+      const result = eventState(event);
+      root.querySelectorAll<HTMLElement>('[data-event-open]').forEach(el => {el.hidden = !result.canRegister;});
+      root.querySelectorAll<HTMLElement>('[data-event-message]').forEach(el => {el.hidden = result.canRegister; el.textContent = eventMessages[result.state];});
+      root.querySelectorAll<HTMLElement>('[data-event-discount]').forEach(el => {el.hidden = !result.showDiscount;});
+      root.querySelectorAll<HTMLElement>('[data-event-followup]').forEach(el => {el.hidden = result.canRegister;});
+      root.querySelectorAll<HTMLElement>('[data-event-date]').forEach(el => {el.hidden = result.state === 'unplanned';});
+    });
+  }
+  refreshEvents();
+  window.addEventListener('pageshow', refreshEvents);
+  document.addEventListener('visibilitychange', () => {if (!document.hidden) refreshEvents();});
+  window.setInterval(refreshEvents, 60_000);
+</script>
+<noscript><style>[data-event-open], [data-event-date], [data-event-message], [data-event-summary]{display:none!important}</style></noscript>

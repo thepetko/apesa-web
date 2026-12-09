@@ -1,0 +1,21 @@
+@font-face{font-family:'Nunito Sans';src:url('/apesa-web/fonts/nunito-800.woff2') format('woff2');font-weight:800;font-display:swap}
+body{margin:0;color:#102d47;background:#fff}
+.editor-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 32px;background:#edf6f3;font-family:system-ui,sans-serif}
+.editor-intro strong{font-family:'Nunito Sans',system-ui,sans-serif;font-size:23px}.editor-intro p{margin:6px 0 0;font-size:14px;line-height:1.5}.editor-intro a{color:#0048bc;display:inline-flex;align-items:center;min-height:48px;font-weight:700;white-space:nowrap}
+#editor-status{font:14px/1.5 system-ui,sans-serif;margin:0;padding:12px 32px;border-bottom:1px solid #bdcbd3;white-space:pre-line}
+input,textarea,select{font-size:16px!important;min-height:44px}textarea{resize:vertical!important}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #0048bc!important;outline-offset:3px!important}
+@media(max-width:600px){.editor-intro{padding:16px;flex-direction:column;align-items:start;gap:4px}#editor-status{padding:12px 16px}.editor-intro strong{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Decap 3.19.0: contain its positioned editor below APESA's local-save notice. */
+body{display:flex;flex-direction:column;height:100vh}
+.editor-intro,#editor-status{flex:none}
+#nc-root{position:relative;flex:1;min-height:350px}
+/* Local backend has no deployment preview; the header supplies the real preview link. */
+#nc-root [class*="-ToolbarSubSectionLast"]{display:none}
+@media(max-width:800px){
+  #nc-root [class*="-EditorContainer"],#nc-root [class*="-ToolbarContainer"]{min-width:0!important}
+  #nc-root [class*="-ToolbarSectionBackLink"]{padding:0 10px;max-width:45%;font-size:12px}
+  #nc-root [class*="-ToolbarSectionMeta"]{display:none}
+  #nc-root input,#nc-root textarea{max-width:100%;box-sizing:border-box}
+}

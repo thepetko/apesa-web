@@ -1,0 +1,47 @@
+{
+  "title": "Ako viesť tínedžerské skupiny",
+  "status": "Nový termín webinára ani workshopu zatiaľ nie je naplánovaný.",
+  "lecturer": "Mgr. Karolína Olíková",
+  "lecturerRole": "Špeciálna pedagogička",
+  "lecturerBio": "Vedie prebiehajúce tínedžerské skupiny a vzdelávanie pre odborníkov o tvorbe skupín a zážitkových aktivitách s dospievajúcimi.",
+  "lead": "Od prvého stretnutia po náročné situácie.",
+  "description": "Ako osloviť dospievajúcich, budovať dôveru a vyberať aktivity pre skupinu? Dve formy vzdelávania pre psychológov, pedagógov a ďalšie pomáhajúce profesie.",
+  "formats": [
+    {
+      "label": "Online webinár",
+      "name": "Od nápadu k praxi: Tvorba a vedenie tínedžerských skupín",
+      "topics": [
+        "Ako prilákať tínedžerov",
+        "Bezpečné a dôverné prostredie",
+        "Štruktúra skupiny a výber aktivít",
+        "Konflikty a náročné situácie"
+      ],
+      "id": "webinar",
+      "intent": "Chcem vytvoriť a viesť skupinu",
+      "content": "Od oslovenia tínedžerov a vytvárania dôvery po štruktúru stretnutí a výber aktivít. Súčasťou je aj zvládanie konfliktov a náročných situácií v skupine.",
+      "description": "Teoretický základ pre tvorbu a vedenie skupiny: od oslovenia tínedžerov po zvládanie náročných situácií."
+    },
+    {
+      "label": "Prezenčný workshop",
+      "name": "Zážitkové aktivity s dospievajúcimi",
+      "topics": [
+        "Začiatok skupiny a tvorba bezpečia",
+        "Interakcia, komunikácia a tímová spolupráca",
+        "Sociálne siete a sebaobraz tínedžerov",
+        "Zvládanie stresu a psychohygiena"
+      ],
+      "id": "workshop",
+      "intent": "Hľadám zážitkové aktivity",
+      "content": "Aktivity na vytváranie bezpečia, komunikáciu a tímovú spoluprácu. Venujú sa aj sociálnym sieťam, sebaobrazu tínedžerov, zvládaniu stresu a psychohygiene.",
+      "description": "Zážitkové aktivity pre prácu s dospievajúcimi: od vytvárania bezpečia po komunikáciu, spoluprácu a psychohygienu."
+    }
+  ],
+  "photo": {
+    "src": "src/assets/teens-workshop-real.webp",
+    "alt": "Účastníčky odborného workshopu Zážitkové aktivity s dospievajúcimi skúšajú výtvarnú aktivitu pri spoločnom stole."
+  },
+  "heading": {
+    "line": "Ako viesť",
+    "emphasis": "tínedžerské skupiny"
+  }
+}

@@ -1,0 +1,7 @@
+---
+interface Props { items: { label: string; href: string }[]; }
+const { items } = Astro.props;
+---
+<nav class="breadcrumbs concept-shell" aria-label="Cesta na stránku">
+  <ol>{items.map((item, index) => <li><a href={item.href} aria-current={index === items.length - 1 ? 'page' : undefined}>{item.label}</a></li>)}</ol>
+</nav>

@@ -2,12 +2,12 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-original.png';
 import { navigation } from '../data/home';
-interface Props { items?: typeof navigation; }
-const { items = navigation } = Astro.props;
+interface Props { items?: typeof navigation; homeHref?: string; }
+const { items = navigation, homeHref = '#uvod' } = Astro.props;
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="#uvod" aria-label="APESA — úvod">
+    <a class="brand" href={homeHref} aria-label="APESA — úvod">
       <Image src={logo} alt="APESA, občianske združenie" width={156} widths={[156, 312]} sizes="156px" format="webp" loading="eager" />
     </a>
     <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>
@@ -33,7 +33,8 @@ const { items = navigation } = Astro.props;
     button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
     nav.querySelectorAll<HTMLAnchorElement>('a').forEach(link => link.addEventListener('click', () => {
       setMenu(false);
-      const destination = document.querySelector<HTMLElement>(link.hash);
+      const samePage = link.pathname === location.pathname && link.origin === location.origin;
+      const destination = samePage && link.hash ? document.getElementById(decodeURIComponent(link.hash.slice(1))) : null;
       destination?.focus({ preventScroll: true });
     }));
     document.addEventListener('keydown', event => {

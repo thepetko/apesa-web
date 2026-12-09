@@ -1,18 +1,57 @@
 ---
-const target = `${import.meta.env.BASE_URL}navrhy/a/`;
+import { Image } from 'astro:assets';
+import WebsiteLayout from '../layouts/WebsiteLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import AreaIcon from '../components/AreaIcon.astro';
+import EventSummary from '../components/EventSummary.astro';
+import { website, programHref, activityAreas, photos, contentImage, azorHeading } from '../data/website';
 ---
-<!doctype html>
-<html lang="sk">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta http-equiv="refresh" content={`0;url=${target}`} />
-    <title>APESA — návrhy nového webu</title>
-  </head>
-  <body>
-    <h1>Návrhy nového webu APESA</h1>
-    <p><a href={target}>Otvoriť návrh A — Blízko praxe</a></p>
-    <p><a href={`${import.meta.env.BASE_URL}navrhy/b/`}>Otvoriť návrh B — Priestor pre učenie</a></p>
-  </body>
-</html>
+<WebsiteLayout title={[website.hero.line1,website.hero.line2,website.hero.emphasis].join(' ')} description="Praktické vzdelávanie pre pedagógov, psychológov a pomáhajúce profesie. Spoznajte program Azor a vzdelávanie k vedeniu tínedžerských skupín.">
+  <section id="uvod" class="learning-hero" aria-labelledby="hero-title">
+    <div class="concept-shell studio-hero">
+      <div class="hero-message">
+        <h1 id="hero-title">{website.hero.line1}<br />{website.hero.line2}<br /><span>{website.hero.emphasis}</span></h1>
+        <p>{website.hero.description}</p>
+        <a class="concept-button" href="#vzdelavanie">Pozrieť vzdelávanie<Arrow /></a>
+      </div>
+      <div class="studio-images">
+        <figure class="studio-main">
+          <Image src={contentImage(photos.hero.src)} alt={photos.hero.alt} widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 52vw" format="webp" loading="eager" fetchpriority="high" />
+        </figure>
+        <figure class="studio-inset">
+          <Image src={contentImage(photos.programme.src)} alt={photos.programme.alt} widths={[280, 480]} sizes="(max-width: 760px) 36vw, 200px" format="webp" />
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="home-offer" id="vzdelavanie" tabindex="-1" aria-labelledby="offer-title">
+    <div class="concept-shell home-offer-heading"><h2 id="offer-title">{website.homeOffer.title}</h2></div>
+    <article class="home-azor concept-shell" id="azor" aria-labelledby="azor-title">
+      <div class="home-program-copy">
+        <h3 id="azor-title">{azorHeading.line}<br /><span>{azorHeading.emphasis}</span></h3>
+        <EventSummary />
+        <p>{website.homeOffer.azor}</p>
+        <a class="concept-button" href={programHref('azor')}>Spoznať školenie Azora<Arrow /></a>
+      </div>
+      <figure class="home-program-photo">
+        <Image src={contentImage(photos.programme.src)} alt={photos.programme.alt} widths={[480, 720, 1100]} sizes="(max-width: 760px) 100vw, 48vw" format="webp" loading="lazy" />
+      </figure>
+    </article>
+    <article class="home-teens" id="tinedzerske-skupiny" aria-labelledby="teens-title">
+      <div class="concept-shell home-teens-inner">
+        <div class="home-program-copy"><h3 id="teens-title">{website.teens.title}</h3><p class="home-program-format">{website.teens.status}</p><p>{website.homeOffer.teens}</p><a class="concept-button" href={programHref('tinedzerske-skupiny')}>Spoznať obe formy<Arrow /></a></div>
+        <figure class="home-program-photo"><Image src={contentImage(photos.teens.src)} alt={photos.teens.alt} widths={[480, 780, 1200]} sizes="(max-width: 760px) 100vw, 48vw" format="webp" loading="lazy" /></figure>
+      </div>
+    </article>
+  </section>
+  <section class="approach-section" id="nas-pristup" tabindex="-1" aria-labelledby="approach-title">
+    <div class="concept-shell home-approach">
+      <div><h2 id="approach-title">{website.approach.title}</h2><p>{website.approach.description}</p></div>
+      <figure class="approach-photo"><Image src={contentImage(photos.approach.src)} alt={photos.approach.alt} widths={[480, 780]} sizes="(max-width: 760px) 100vw, 42vw" format="webp" loading="lazy" /></figure>
+    </div>
+  </section>
+  <section class="home-about concept-shell" id="o-apesa" tabindex="-1" aria-labelledby="about-title">
+    <div><h2 id="about-title">{website.about.title}</h2><p>{website.about.description}</p></div>
+    <div class="home-activities"><h3>{website.about.activitiesLabel}</h3><ul role="list">{activityAreas.map(area => <li><a href={area.href}><AreaIcon name={area.icon} /><span>{area.label}</span><Arrow /></a></li>)}</ul></div>
+  </section>
+</WebsiteLayout>

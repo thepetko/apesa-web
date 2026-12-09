@@ -18,3 +18,12 @@ preview.jpg
 src/layouts/BaseLayout.astro
 src/assets/workshop.png
 src/assets/azor-learning.jpg
+
+# Internal project handover and audit notes stay on this computer.
+AUDIT-*.md
+CONTENT.md
+EDITOR.md
+HOSTING.md
+LADISLAV-NAVOD.md
+SPRAVA-PRE-APESA.md
+VERIFICATION.md

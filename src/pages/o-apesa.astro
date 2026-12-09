@@ -1,0 +1,28 @@
+---
+import WebsiteLayout from '../layouts/WebsiteLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AreaIcon from '../components/AreaIcon.astro';
+import Arrow from '../components/Arrow.astro';
+import { base, aboutHref, aboutPage, activityAreas } from '../data/website';
+import { organization } from '../data/website';
+---
+<WebsiteLayout title={aboutPage.title} description={aboutPage.description} showContact={false}>
+  <Breadcrumbs items={[{ label: 'Úvod', href: base }, { label: 'O APESA', href: aboutHref }]} />
+  <section class="organization-intro learning-hero">
+    <div class="concept-shell organization-intro-grid">
+      <h1>{aboutPage.heading}</h1>
+      <div><p>{aboutPage.description}</p><a class="detail-jump" href="#cinnost">Spoznať našu činnosť<Arrow /></a></div>
+    </div>
+  </section>
+  <section class="organization-activities concept-shell" id="cinnost" tabindex="-1" aria-labelledby="activity-title">
+    <div class="organization-heading"><h2 id="activity-title">{aboutPage.areasTitle}</h2><p>{aboutPage.education}</p><a class="text-link" href={`${base}#vzdelavanie`}>Pozrieť vzdelávanie<Arrow /></a></div>
+    <div class="activity-rows">{activityAreas.map(area => <section id={area.id} tabindex="-1" class="activity-row"><AreaIcon name={area.icon} /><div><h3>{area.label}</h3><p>{area.description}</p></div></section>)}</div>
+  </section>
+  <section class="organization-contact" id="kontakt" tabindex="-1" aria-labelledby="collaboration-title">
+    <div class="concept-shell"><h2 id="collaboration-title">Spojme skúsenosti.</h2><p>{aboutPage.collaboration}</p><a class="concept-button" href={`mailto:${organization.email}`}>Napísať APESA<Arrow /></a></div>
+  </section>
+  <section class="organization-records concept-shell" id="transparentnost" tabindex="-1" aria-labelledby="transparency-title">
+    <div><h2 id="transparency-title">{aboutPage.transparency.title}</h2><dl class="organization-details"><div><dt>Názov</dt><dd>{organization.legalName}</dd></div><div><dt>IČO</dt><dd>{organization.ico}</dd></div><div><dt>DIČ</dt><dd>{organization.dic}</dd></div><div><dt>Predseda združenia</dt><dd>{organization.chair}</dd></div></dl></div>
+    <div class="organization-document"><h3>{aboutPage.transparency.documentTitle}</h3><p>{aboutPage.transparency.description}</p><p class="document-period">Obdobie: {aboutPage.transparency.period}</p><a class="text-link" href={aboutPage.transparency.href}>{aboutPage.transparency.linkLabel}<Arrow diagonal /></a><p class="document-format">{aboutPage.transparency.formatLabel}</p></div>
+  </section>
+</WebsiteLayout>

@@ -1,0 +1,76 @@
+{
+  "organization": {
+    "name": "APESA",
+    "legalName": "APESA · občianske združenie",
+    "email": "ladislav.olik@apesa.sk",
+    "chair": "Ing. Ladislav Olík",
+    "ico": "57 041 652",
+    "dic": "2122575928",
+    "website": "https://www.apesa.sk/",
+    "calendar": "https://calendar.google.com/calendar/embed?src=ladislav.olik%40apesa.sk&ctz=Europe%2FPrague"
+  },
+  "contact": {
+    "title": "Porozprávajme sa o vašej praxi.",
+    "description": "Neviete, ktoré vzdelávanie si vybrať? Napíšte nám, s kým pracujete a čo potrebujete.",
+    "name": "Ing. Ladislav Olík",
+    "role": "Predseda združenia",
+    "calendarLabel": "Pozrieť kalendár aktivít",
+    "calendarNote": "Aktivity APESA v Google kalendári.",
+    "helpTitle": "Potrebujete poradiť s výberom?",
+    "helpDescription": "Napíšte nám, s kým pracujete a čo v praxi riešite. Pomôžeme vám zorientovať sa v ponuke."
+  },
+  "about": {
+    "title": "O APESA",
+    "description": "APESA je občianske združenie, ktoré podporuje vzdelávanie, duševné zdravie, kreativitu a kvalitné vzťahy naprieč generáciami.",
+    "activitiesLabel": "Ďalšie oblasti našej činnosti"
+  },
+  "aboutPage": {
+    "title": "O APESA — činnosť a transparentnosť",
+    "heading": "Spolu pre deti, rodiny a odborníkov.",
+    "description": "APESA je občianske združenie, ktoré podporuje vzdelávanie, duševné zdravie, kreativitu a kvalitné vzťahy naprieč generáciami.",
+    "education": "Organizujeme vzdelávanie pre pedagógov, psychológov a ďalšie pomáhajúce profesie. Prepájame odborné poznatky s praktickými aktivitami a zdieľaním skúseností.",
+    "areasTitle": "Čomu sa venujeme",
+    "collaboration": "Zaujíma vás spolupráca v niektorej z týchto oblastí? Napíšte nám, s kým pracujete a čo potrebujete.",
+    "transparency": {
+      "title": "Transparentnosť a údaje",
+      "description": "Výkaz zachytáva činnosť a hospodárenie združenia za uvedené obdobie.",
+      "documentTitle": "Výkaz transparentnosti 2025",
+      "period": "21. 7. – 31. 12. 2025",
+      "href": "https://drive.google.com/file/d/1ggd9I9LUJXODRALf_P-BDw-Pf_I9YpMg/preview",
+      "linkLabel": "Otvoriť výkaz 2025",
+      "formatLabel": "PDF · verejný dokument na Google Drive"
+    }
+  },
+  "activities": [
+    {
+      "icon": "wellbeing",
+      "label": "Duševné zdravie a wellbeing",
+      "id": "dusevne-zdravie",
+      "description": "Prevencia, včasná podpora a psychohygiena v škole, rodine aj komunite. Súčasťou tohto zamerania je zvládanie záťaže a rozvoj psychickej odolnosti."
+    },
+    {
+      "icon": "family",
+      "label": "Podpora rodiny",
+      "id": "podpora-rodiny",
+      "description": "Podpora vzťahov, komunikácie a vzájomnej dôvery v rodine. Dôležitá je spolupráca s rodičmi a rešpektovanie potrieb dieťaťa aj rodiny."
+    },
+    {
+      "icon": "community",
+      "label": "Komunitné a voľnočasové aktivity",
+      "id": "komunitne-aktivity",
+      "description": "Zážitkové a voľnočasové aktivity pre deti, mladých ľudí, rodičov, seniorov aj rizikové skupiny. Hra a spoločné skúsenosti vytvárajú priestor na stretávanie a spoluprácu."
+    },
+    {
+      "icon": "collaboration",
+      "label": "Spolupráca odborníkov",
+      "id": "spolupraca-odbornikov",
+      "description": "Prepájanie odborníkov z poradenstva, škôl, zdravotníctva a sociálnych služieb. Zdieľanie skúseností a postupov podporuje spoločnú prácu s deťmi a rodinami."
+    },
+    {
+      "icon": "creativity",
+      "label": "Rozvoj zručností a kreativita",
+      "id": "rozvoj-zrucnosti",
+      "description": "Rozvoj poznávacích, sociálnych a emočných zručností detí a mladých ľudí. Tematická hra, tvorivé projekty a zážitkové aktivity prepájajú učenie so samostatnosťou a tvorivosťou."
+    }
+  ]
+}

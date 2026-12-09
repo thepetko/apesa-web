@@ -1,0 +1,17 @@
+---
+import Arrow from './Arrow.astro';
+import { organization } from '../data/website';
+import { website } from '../data/website';
+const { contact } = website;
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+---
+<section class:list={['concept-contact', { 'contact-help': compact }]} id="kontakt" tabindex="-1" aria-labelledby="contact-title">
+  <div class="concept-shell">
+    <div><h2 id="contact-title">{compact ? contact.helpTitle : contact.title}</h2><p class="contact-intro">{compact ? contact.helpDescription : contact.description}</p></div>
+    <div class="contact-person">
+      <p><strong>{contact.name}</strong><br />{contact.role}</p>
+      <a href={`mailto:${organization.email}`}>{organization.email}<Arrow /></a>
+    </div>
+  </div>
+</section>

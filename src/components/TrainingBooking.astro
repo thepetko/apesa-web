@@ -1,0 +1,27 @@
+---
+import Arrow from './Arrow.astro';
+import { azorEvent as event, azorEmailLink } from '../data/website';
+import { eventState, eventMessages } from '../data/event-state';
+const state = eventState(event);
+---
+<aside class="training-booking" id="termin" tabindex="-1" aria-labelledby="event-title" data-event={JSON.stringify(event)}>
+  <h3 id="event-title">Termín školenia</h3>
+  <p class="event-date" data-event-date hidden={state.state === 'unplanned'}>{event.date}</p>
+  <p data-event-message hidden={state.canRegister}>{eventMessages[state.state]}</p>
+  <div data-event-open hidden={!state.canRegister}>
+    <p class="booking-location"><strong>{event.venue}</strong><br /><a href={event.mapHref}>{event.address}<Arrow diagonal /></a></p>
+    <dl class="event-schedule">{event.schedule.map(item => <div><dt>{item.day}</dt><dd>{item.hours}</dd></div>)}</dl>
+    <dl class="event-prices">
+      <div><dt>Školenie + kompletný set</dt><dd>{event.completePrice} €</dd></div>
+      <div><dt>Samotné školenie</dt><dd>{event.trainingPrice} € / osoba</dd></div>
+    </dl>
+    <p class="booking-discount" data-event-discount hidden={!state.showDiscount}><strong>{event.earlyPrice} € za školenie so setom</strong> pri objednávke a úhrade do <time datetime={event.earlyDeadline}>{event.earlyDeadlineLabel}</time>.</p>
+    <p class="booking-note">Pri dvoch účastníkoch z jedného zariadenia stojí samotné školenie {event.pairPrice} € za osobu. Pre pracovisko je potrebný aspoň jeden kompletný set.</p>
+    <p class="booking-note">Drobné občerstvenie je zahrnuté. Stravu a ubytovanie si zabezpečujete samostatne.</p>
+    <a class="concept-button" href={event.registrationHref}>Vyplniť prihlášku<Arrow diagonal /></a>
+    <p class="action-note">Prihláška sa otvorí v Google formulári.</p>
+  </div>
+  <p class="booking-note" data-event-followup hidden={state.canRegister}>Zaujíma vás ďalšie školenie? Napíšte nám a dohodnite si možnosti účasti.</p>
+  <a class="booking-question" href={azorEmailLink}>Opýtať sa na školenie e-mailom<Arrow /></a>
+  <noscript><p class="booking-note">Aktuálny termín a cenu si, prosím, potvrďte e-mailom.</p></noscript>
+</aside>

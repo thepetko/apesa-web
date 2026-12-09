@@ -1,0 +1,9 @@
+---
+import { azorEvent } from '../data/website';
+import { eventState, eventMessages } from '../data/event-state';
+const {state} = eventState(azorEvent);
+---
+<p class="home-program-format" data-event={JSON.stringify(azorEvent)} data-event-summary>
+  <span data-event-open hidden={state !== 'open'}>Školenie · {azorEvent.date} · {azorEvent.city}</span>
+  <span data-event-message hidden={state === 'open'}>{eventMessages[state]}</span>
+</p>

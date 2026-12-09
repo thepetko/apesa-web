@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import WebsiteLayout from '../../layouts/WebsiteLayout.astro';
+import Arrow from '../../components/Arrow.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TrainingBooking from '../../components/TrainingBooking.astro';
+import { educationPages, base, website, azorFacts, azorTraining, azorHeading, azorLead, programHref, photos, contentImage, emailLink } from '../../data/website';
+export function getStaticPaths() { return educationPages.map(page => ({ params: { program: page.id }, props: { page } })); }
+const { page } = Astro.props;
+const isAzor = page.id === 'azor';
+---
+<WebsiteLayout title={isAzor ? 'Vzdelávanie školiteľov — Môj psík Azor dáva pozor!' : page.title} description={page.description} educationDetail>
+  <Breadcrumbs items={[{ label: 'Úvod', href: base }, { label: 'Vzdelávanie', href: `${base}#vzdelavanie` }, { label: isAzor ? 'Azor' : 'Tínedžerské skupiny', href: programHref(page.id) }]} />
+  <section class="detail-hero learning-hero" aria-labelledby="program-title">
+    <div class="concept-shell detail-hero-grid">
+      <div><h1 id="program-title">{(isAzor ? azorHeading : website.teens.heading).line}<br /><span>{(isAzor ? azorHeading : website.teens.heading).emphasis}</span></h1><p class="detail-audience">{page.audience}</p><p class="detail-description">{page.description}</p><a class="detail-jump" href={isAzor ? '#termin' : '#formy'}>{isAzor ? 'Termín a prihláška' : 'Spoznať formy vzdelávania'}<Arrow /></a></div>
+      <figure class:list={{ 'teens-detail-photo': !isAzor }}><Image src={contentImage(isAzor ? photos.programme.src : photos.teens.src)} alt={isAzor ? photos.programme.alt : photos.teens.alt} widths={[480, 780, 1100]} sizes="(max-width: 760px) 100vw, 45vw" format="webp" loading="eager" fetchpriority="high" /></figure>
+    </div>
+  </section>
+  {isAzor ? <>
+    <section class="training-section concept-shell" id="skolenie" tabindex="-1" aria-labelledby="training-title">
+      <div>
+        <h2 id="training-title">{azorTraining.title}</h2>
+        <p class="section-intro">{azorTraining.audience}</p>
+        <div class="training-content"><p>{azorTraining.content}</p><p>{azorTraining.practice}</p><p>{azorTraining.support}</p></div>
+        <details class="equipment-details"><summary>Čo obsahuje kompletný set pomôcok?</summary><ul>{azorTraining.equipment.map(item => <li>{item}</li>)}</ul></details>
+        <p class="training-note">{azorTraining.text}</p>
+      </div>
+      <TrainingBooking />
+    </section>
+    <section class="program-story concept-shell" aria-labelledby="principles-title">
+      <div><h2 id="principles-title">{azorLead}</h2><div class="author-note"><Image class="author-photo" src={contentImage(photos.author.src)} alt={photos.author.alt} widths={[160, 320]} sizes="120px" format="webp" loading="lazy" /><p><strong>{azorTraining.author}</strong></p><p>{azorTraining.authorBio}</p><a href={azorTraining.authorHref}>O autorke programu<Arrow diagonal /></a></div></div>
+      <div class="story-copy"><dl class="programme-facts">{azorFacts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl><p>{azorTraining.programme}</p><p>{azorTraining.suitability}</p><p>{azorTraining.materials} <a href={azorTraining.licenseHref}>Podmienky licencie</a></p><a href="https://azordavapozor.sk/moj-psIk-azor-dava-pozor/">Viac o programe na webe Azora<Arrow diagonal /></a></div>
+    </section>
+  </> : <>
+    <section class="formats-section concept-shell" id="formy" tabindex="-1" aria-labelledby="formats-title">
+      <div class="choice-intro"><h2 id="formats-title">Čo potrebujete vo svojej praxi?</h2><p><strong>{website.teens.status}</strong> Môžete nám napísať, o ktoré zameranie máte záujem.</p></div>
+      <div class="format-choices">{website.teens.formats.map(format =>
+        <article id={format.id} aria-labelledby={`${format.id}-title`}>
+          <h3 id={`${format.id}-title`}>{format.intent}</h3>
+          <p class="format-mode">{format.label}</p>
+          <p class="choice-copy">{format.content}</p>
+          <p class="course-name"><span>Názov vzdelávania</span>{format.name}</p>
+          <a class="concept-button" href={emailLink(`Záujem o ďalší termín — ${format.name}`)}>{format.id === 'webinar' ? 'Mám záujem o webinár' : 'Mám záujem o workshop'}<Arrow /></a>
+        </article>
+      )}</div>
+      <p class="choice-note">Tlačidlo otvorí váš e-mail s predmetom vybraného vzdelávania. Ide o prejavenie záujmu, nie o prihlásenie na konkrétny termín.</p>
+    </section>
+    <section class="lecturer-section concept-shell" aria-labelledby="lecturer-title"><h2 id="lecturer-title">Kto vás vzdelávaním sprevádza</h2><div><h3>{website.teens.lecturer}</h3><p class="lecturer-role">{website.teens.lecturerRole}</p><p>{website.teens.lecturerBio}</p></div></section>
+  </>}
+</WebsiteLayout>

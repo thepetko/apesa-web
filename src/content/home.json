@@ -1,0 +1,27 @@
+{
+  "hero": {
+    "line1": "Vzdelávanie,",
+    "line2": "ktoré prenesiete",
+    "emphasis": "do praxe.",
+    "description": "Pre pedagógov, psychológov a všetkých, ktorí pomáhajú deťom a mladým ľuďom rásť."
+  },
+  "homeOffer": {
+    "title": "Čo riešite vo svojej praxi?",
+    "azor": "Pracujete s deťmi v predškolskom veku? Spoznajte program, ktorý cez hru rozvíja ich pozornosť, pamäť a sebareguláciu.",
+    "teens": "Vediete skupinu dospievajúcich alebo ju chcete založiť? Venujte sa budovaniu dôvery, náročným situáciám a aktivitám pre spoločnú prácu."
+  },
+  "approach": {
+    "title": "Priestor na skúsenosti. Aj tie vaše.",
+    "description": "Učíme sa na situáciách, ktoré zažívate s deťmi a mladými ľuďmi. Prepájame odborné poznatky, zážitkové aktivity a zdieľanie skúseností."
+  },
+  "photos": {
+    "hero": {
+      "src": "src/assets/azor-workshop-real.webp",
+      "alt": "Účastníčky školenia Azora si vyskúšajú hru s plyšovými psíkmi v priestorovom bludisku."
+    },
+    "approach": {
+      "src": "src/assets/azor-activity.jpg",
+      "alt": "Deti s plyšovými psíkmi sedia pri spoločnej aktivite programu Azor."
+    }
+  }
+}
