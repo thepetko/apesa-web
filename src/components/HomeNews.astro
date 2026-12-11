@@ -2,11 +2,32 @@
 import { Image } from 'astro:assets';
 import Arrow from './Arrow.astro';
 import { base, news, contentImage, programHref } from '../data/website';
+const articles = [
+  {key:'book',id:'book',title:news.book.title,summary:news.book.summary,photo:news.book.photo,href:base+'aktuality/#hviezdy',demo:false},
+  {key:'azor',id:'azor',title:news.azor.title,summary:news.azor.summary,photo:news.azor.photo,href:programHref('azor'),demo:false},
+  ...news.items.map(item=>({...item,key:'items.'+item.id,href:base+'aktuality/#sprava-'+item.id})),
+].slice(0,4);
 ---
-<section class="home-news concept-shell" id="aktuality" tabindex="-1" aria-labelledby="home-news-title">
-  <div><h2 id="home-news-title">Aktuality</h2><a class="text-link" href={base+'aktuality/'}>Všetky aktuality<Arrow /></a></div>
-  <div class="home-news-items">
-    <article><Image data-news-photo src={contentImage(news.book.photo.src)} alt={news.book.photo.alt} width={130} widths={[130,260]} sizes="130px" format="webp" loading="lazy" /><div><h3><a href={base+'aktuality/#hviezdy'} data-news-field="book.title">{news.book.title}</a></h3><p data-news-field="book.summary">{news.book.summary}</p></div></article>
-    <article><div><h3><a href={programHref('azor')} data-news-field="azor.title">{news.azor.title}</a></h3><p data-news-field="azor.summary">{news.azor.summary}</p></div></article>
+<section class="home-news" id="aktuality" tabindex="-1" aria-labelledby="home-news-title">
+  <div class="concept-shell">
+    <div class="home-news-heading"><h2 id="home-news-title">Aktuality</h2><a class="text-link" href={base+'aktuality/'}>Všetky aktuality<Arrow /></a></div>
+    <div class="home-news-items">
+      {articles.map(item=><article data-home-news={item.id} class:list={{'news-book-preview':item.id==='book'}}>
+        <Image data-news-photo={item.id==='book'?true:undefined} data-news-azor-photo={item.id==='azor'?true:undefined} data-news-item-photo={item.key.startsWith('items.')?item.id:undefined} src={contentImage(item.photo.src)} alt={item.photo.alt} widths={[320,640]} sizes="(max-width:600px) 96px, (max-width:1100px) 45vw, 22vw" format="webp" loading="lazy" />
+        <div class="home-news-copy"><h3><a href={item.href} data-news-field={item.key+'.title'}>{item.title}</a></h3>{item.demo&&<p class="news-demo-label">Ukážková aktualita</p>}<p data-news-field={item.key+'.summary'}>{item.summary}</p></div>
+      </article>)}
+    </div>
   </div>
 </section>
+<style>
+  .home-news{background:var(--pale-mint);padding-block:48px 56px}
+  .home-news-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-block-end:28px}
+  .home-news-heading h2{font-size:38px;line-height:1.15}.home-news-heading .text-link{font-size:17px;min-block-size:44px}
+  .home-news-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+  article{min-inline-size:0}article>img{display:block;inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-block-end:20px}
+  .news-book-preview>img{object-fit:contain;background:#fff}
+  h3{font-size:23px;line-height:1.25;margin-block-end:12px;overflow-wrap:anywhere}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+  .home-news-copy>p{font-size:16px;line-height:1.5}.home-news-copy>.news-demo-label{font-size:13px;font-weight:800;color:var(--blue);margin-block-end:8px}
+  @media(max-width:1100px){.home-news-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.home-news-items article{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:start;gap:20px}article>img{aspect-ratio:1;inline-size:112px;margin:0}h3{font-size:22px}}
+  @media(max-width:600px){.home-news{padding-block:32px 36px}.home-news-heading{gap:8px;margin-block-end:24px}.home-news-heading h2{font-size:32px}.home-news-items{grid-template-columns:minmax(0,1fr);gap:24px}.home-news-items article{grid-template-columns:96px minmax(0,1fr);gap:16px}article>img{inline-size:96px;aspect-ratio:1}h3{font-size:20px;margin-block-end:8px}.home-news-copy>p{font-size:15px}.home-news-copy>.news-demo-label{font-size:12px}}
+</style>

@@ -11,8 +11,27 @@
   },
   "azor": {
     "title": "Školenie Azora v Bratislave",
-    "summary": "Dvojdňové praktické školenie pre odborníkov, ktorí chcú pracovať s programom Môj psík Azor dáva pozor!"
+    "summary": "Dvojdňové praktické školenie pre odborníkov, ktorí chcú pracovať s programom Môj psík Azor dáva pozor!",
+    "photo": { "src": "src/assets/azor-workshop-real.webp", "alt": "Účastníčky školenia Azora skúšajú priestorovú hru s plyšovými psíkmi." }
   },
+  "items": [
+    {
+      "id": "spolocne-ucenie",
+      "title": "Čo si odnášame zo spoločného učenia",
+      "summary": "Takto môže vyzerať krátka správa z workshopu s fotografiami a postrehmi.",
+      "body": "Toto je ukážková aktualita na posúdenie nového webu, nie správa o konkrétnom podujatí. Neskôr tu môže byť stručné zhrnutie stretnutia, fotografie a skúsenosti účastníkov. Fotografia pochádza z existujúcich podkladov APESA.",
+      "demo": true,
+      "photo": { "src": "src/assets/teens-workshop-real.webp", "alt": "Ukážková aktualita: fotografia dospelých účastníčok pri výtvarnej aktivite z archívu APESA." }
+    },
+    {
+      "id": "napady-do-praxe",
+      "title": "Malé nápady do každodennej praxe",
+      "summary": "Ukážka priestoru pre praktický tip, nový materiál alebo odporúčanie od lektorov.",
+      "body": "Toto je ukážková aktualita na posúdenie rozloženia. Neoznamuje nový materiál ani overené odborné odporúčanie. Skutočný článok môže predstaviť jednu aktivitu, jej využitie a odkaz na súvisiace vzdelávanie.",
+      "demo": true,
+      "photo": { "src": "src/assets/azor-activity.jpg", "alt": "Ukážková aktualita: deti pri spoločnej hre s plyšovými psíkmi z archívu programu Azor." }
+    }
+  ],
   "archive": {
     "title": "Zážitková skupina pre stredoškolákov",
     "description": "Pozvánka na cyklus desiatich stretnutí v roku 2026. Prihlasovanie bolo do 1. marca 2026; túto pozvánku už neuvádzame ako otvorenú ponuku. O aktuálnych skupinách sa môžete informovať u APESA."

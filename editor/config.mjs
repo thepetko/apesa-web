@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 
 export const labels = {
+  items:'Ďalšie aktuality',summary:'Krátke predstavenie',body:'Text aktuality',demo:'Ukážková aktualita',book:'Kniha Hviezdy',archive:'Staršie pozvánky',price:'Cena a doručenie',
   line:'Prvý riadok nadpisu',hero:'Úvodná sekcia',line1:'Prvý riadok nadpisu',line2:'Druhý riadok nadpisu',emphasis:'Zvýraznený text',description:'Popis',
   homeOffer:'Ponuky na úvode',title:'Nadpis',azor:'Text k Azorovi',teens:'Text k tínedžerskému vzdelávaniu',approach:'Náš prístup',photos:'Fotografie',photo:'Fotografia',src:'Súbor fotografie',alt:'Popis fotografie pre čítačky obrazovky',
   page:'Predstavenie školenia',audience:'Pre koho je školenie',facts:'Údaje o programe pre deti',label:'Označenie',value:'Hodnota',training:'Obsah školenia a program',text:'Organizátor',content:'Čo sa naučíte',practice:'Praktická časť',author:'Autorka programu',authorBio:'Medailón autorky',authorHref:'Odkaz na profil',programme:'Ako funguje program',suitability:'Komu program pomáha',materials:'Metodické materiály',licenseHref:'Odkaz na licenciu',support:'Podpora po školení',equipment:'Obsah metodického setu',

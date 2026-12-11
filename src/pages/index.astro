@@ -25,6 +25,7 @@ import { website, programHref, activityAreas, photos, contentImage, azorHeading 
       </div>
     </div>
   </section>
+  <HomeNews />
   <section class="home-offer" id="vzdelavanie" tabindex="-1" aria-labelledby="offer-title">
     <div class="concept-shell home-offer-heading"><h2 id="offer-title">{website.homeOffer.title}</h2></div>
     <article class="home-azor concept-shell" id="azor" aria-labelledby="azor-title">
@@ -55,5 +56,4 @@ import { website, programHref, activityAreas, photos, contentImage, azorHeading 
     <div><h2 id="about-title">{website.about.title}</h2><p>{website.about.description}</p></div>
     <div class="home-activities"><h3>{website.about.activitiesLabel}</h3><ul role="list">{activityAreas.map(area => <li><a href={area.href}><AreaIcon name={area.icon} /><span>{area.label}</span><Arrow /></a></li>)}</ul></div>
   </section>
-  <HomeNews />
 </WebsiteLayout>

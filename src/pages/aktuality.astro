@@ -14,5 +14,14 @@ import { base, news, contentImage, programHref, emailLink } from '../data/websit
     <div><h2 id="book-title" data-news-field="book.title">{news.book.title}</h2><p class="news-lead" data-news-field="book.summary">{news.book.summary}</p><p data-news-field="book.description">{news.book.description}</p><p class="news-price" data-news-field="book.price">{news.book.price}</p><a class="concept-button" data-news-order href={news.book.href}>Objednať knihu<Arrow diagonal /></a><p class="action-note">Objednávka sa otvorí v Google formulári.</p></div>
   </section>
   <section class="news-training" id="skolenie-azora" tabindex="-1" aria-labelledby="news-azor-title"><div class="concept-shell"><h2 id="news-azor-title" data-news-field="azor.title">{news.azor.title}</h2><div><EventSummary /><p data-news-field="azor.summary">{news.azor.summary}</p><a class="text-link" href={programHref('azor')}>Pozrieť školenie a podmienky účasti<Arrow /></a></div></div></section>
+  {news.items.map(item=><article class="news-entry concept-shell" id={'sprava-'+item.id} tabindex="-1" aria-labelledby={'title-'+item.id}>
+    <Image data-news-item-photo={item.id} src={contentImage(item.photo.src)} alt={item.photo.alt} widths={[320,640]} sizes="(max-width:760px) 100vw, 30vw" format="webp" loading="lazy" />
+    <div><h2 id={'title-'+item.id} data-news-field={'items.'+item.id+'.title'}>{item.title}</h2>{item.demo&&<p class="news-entry-demo">Ukážková aktualita — na posúdenie návrhu webu</p>}<p data-news-field={'items.'+item.id+'.summary'}>{item.summary}</p><p data-news-field={'items.'+item.id+'.body'}>{item.body}</p></div>
+  </article>)}
   <section class="news-archive concept-shell" id="starsie-pozvanky" aria-labelledby="archive-title"><h2 id="archive-title">Staršie pozvánky</h2><article><h3 data-news-field="archive.title">{news.archive.title}</h3><p data-news-field="archive.description">{news.archive.description}</p><a class="text-link" href={emailLink('Záujem o aktuálne tínedžerské skupiny')}>Informovať sa o skupinách<Arrow /></a></article></section>
 </WebsiteLayout>
+<style>
+  .news-entry{display:grid;grid-template-columns:1fr 2fr;gap:48px;padding-block:56px;border-bottom:1px solid var(--divider)}
+  .news-entry>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.news-entry h2{font-size:32px;color:var(--blue);margin-bottom:20px}.news-entry p+p{margin-top:16px}.news-entry .news-entry-demo{font-size:14px;font-weight:800;color:var(--blue);margin-bottom:20px}
+  @media(max-width:760px){.news-entry{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:36px}.news-entry h2{font-size:28px}}
+</style>

@@ -36,6 +36,12 @@ Pôvodný Decap CMS zostáva ako lokálny vývojový nástroj (`npm run editor`,
 
 Push do `main` spustí kontrolu typov, testy, zostavenie a GitHub Pages. Produkčná doména APESA sa tým nemení. Pracovné stránky majú `noindex, nofollow`; odkaz je verejný, nie chránený heslom.
 
+## Aktuality a ich výber na úvode
+
+Obsah je v `src/content/news.json`. Úvod zobrazuje najviac štyri správy: knihu Hviezdy, školenie Azora a prvé dve položky z `items`. Stránka Aktuality zobrazuje všetky položky. Dve označené ukážkové správy slúžia na posúdenie rozloženia; pred ostrým spustením ich nahraďte alebo odstráňte. Nejde o automatické zoradenie podľa dátumu.
+
+Existujúce správy možno skúšať upravovať v editore z úvodnej stránky aj zo stránky Aktuality. Zdieľajú text a fotografiu. Pridávanie a odstraňovanie položiek je zatiaľ dostupné v zdrojovom JSON alebo lokálnom Decape.
+
 ## Historické porovnanie
 
 Pôvodné ukážky zostávajú zachované mimo hlavnej navigácie: [A](https://thepetko.github.io/apesa-web/navrhy/a/) a [B](https://thepetko.github.io/apesa-web/navrhy/b/). Aktuálny úvod rozvíja schválené B. Zdroje fotografií sú v [ASSETS.md](ASSETS.md).
