@@ -8,7 +8,6 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo-original.png';
 import Arrow from '../components/Arrow.astro';
 import EventBehaviour from '../components/EventBehaviour.astro';
-import EmailChooser from '../components/EmailChooser.astro';
 import { organization } from '../data/website';
 import { base, siteNavigation, programHref, website } from '../data/website';
 interface Props { title: string; description: string; educationDetail?: boolean; showContact?: boolean; }
@@ -17,10 +16,10 @@ const pageUrl = new URL(Astro.url.pathname.replace(/\/404\/?$/, '/404.html'), As
 const shareImage = new URL(logo.src, Astro.site);
 ---
 <!doctype html>
-<html lang="sk">
+<html lang="sk" data-logo="white">
   <head>
     <meta charset="UTF-8" />
-    <script is:inline>if(new URLSearchParams(location.search).get('logo')==='biele')document.documentElement.dataset.logo='white';</script>
+    <script is:inline>if(new URLSearchParams(location.search).get('logo')==='modre')document.documentElement.dataset.logo='original';</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content={description} />
@@ -61,6 +60,5 @@ const shareImage = new URL(logo.src, Astro.site);
         <div class="footer-bottom"><p>{organization.legalName}<br />IČO: {organization.ico} · DIČ: {organization.dic}</p><p class="preview-note">Pracovný náhľad webu APESA.</p></div>
       </div>
     </footer>
-    <EmailChooser />
   </body>
 </html>

@@ -9,8 +9,8 @@ const base=import.meta.env.BASE_URL;
     <main class="logo-comparison">
       <a href={base}>Späť na aktuálny web</a>
       <h1>Logo na bielej alebo modrej?</h1>
-      <p>Rovnaká stránka, dve úpravy hlavičky a pätičky. Aktuálny web zostáva vo variante A. V oboch náhľadoch sa môžete posúvať až k pätičke.</p>
-      {[{name:'A · Súčasná verzia',description:'Modré logo na bielom. Hlavička tvorí samostatný pás.',href:base},{name:'B · Biele logo na modrom',description:'Hlavička nadväzuje na modrý úvod. V pätičke zmizne biely podklad loga.',href:base+'?logo=biele'}].map(option=><section aria-label={option.name}><div class="comparison-caption"><div><h2>{option.name}</h2><p>{option.description}</p></div><a href={option.href} target="_blank" rel="noopener">Otvoriť celú stránku</a></div><iframe title={option.name} src={option.href} loading="eager"></iframe></section>)}
+      <p>Rovnaká stránka, dve úpravy hlavičky a pätičky. Pre aktuálny web je schválený variant B. V oboch náhľadoch sa môžete posúvať až k pätičke.</p>
+      {[{name:'A · Predchádzajúca verzia',description:'Modré logo na bielom. Hlavička tvorí samostatný pás.',href:base+'?logo=modre'},{name:'B · Schválená verzia',description:'Biele logo na modrom. Hlavička nadväzuje na modrý úvod, pätička je bez bieleho podkladu loga.',href:base}].map(option=><section aria-label={option.name}><div class="comparison-caption"><div><h2>{option.name}</h2><p>{option.description}</p></div><a href={option.href} target="_blank" rel="noopener">Otvoriť celú stránku</a></div><iframe title={option.name} src={option.href} loading="eager"></iframe></section>)}
     </main>
   </body>
 </html>
