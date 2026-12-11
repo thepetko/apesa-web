@@ -13,6 +13,7 @@ const photoLabels:Record<string,string>={
   'src/assets/azor-activity.jpg':'Deti s Azorom',
   'src/assets/azor-materials.jpg':'Program Azor',
   'src/assets/jana-olikova.jpg':'Autorka programu',
+  'src/assets/hviezdy-karolina.png':'Karolína Olíková — kniha Hviezdy',
 };
 const storageKey='apesa-editor-demo-v2';
 const defaults=defaultValues();
@@ -121,7 +122,9 @@ function plainText(target:Element,value:string){
 }
 function applyPreview(){
   const doc=frame.contentDocument;if(!ready||!doc)return;
-  for(const field of page.sections.flatMap(s=>s.fields)){
+  const previewFields=page.sections.flatMap(s=>s.fields);
+  if(page.id!=='news')previewFields.push(...pages.find(p=>p.id==='news')!.sections.flatMap(s=>s.fields));
+  for(const field of previewFields){
     if(!field.selector)continue;const value=values[field.id];if(validateValue(field,value))continue;
     doc.querySelectorAll(field.selector).forEach(target=>{
       if(field.type==='heading'){headingText(target,String(value));return;}

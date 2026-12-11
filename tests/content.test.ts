@@ -6,7 +6,7 @@ import {schemas,eventSchema} from '../src/data/schema.ts';
 
 const content=(name:string)=>JSON.parse(readFileSync(new URL('../src/content/'+name+'.json',import.meta.url),'utf8'));
 const event=content('azor').event;
-test('all four editable documents satisfy the shared schema',()=>{
+test('all editable documents satisfy the shared schema',()=>{
   for(const name of Object.keys(schemas) as (keyof typeof schemas)[]) assert.equal(schemas[name].safeParse(content(name)).success,true,name);
 });
 test('discount ends at midnight Bratislava, inclusive of the deadline day',()=>{

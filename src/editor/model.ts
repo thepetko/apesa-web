@@ -2,6 +2,7 @@ import home from '../content/home.json' with {type:'json'};
 import azor from '../content/azor.json' with {type:'json'};
 import teens from '../content/teens.json' with {type:'json'};
 import org from '../content/organization.json' with {type:'json'};
+import news from '../content/news.json' with {type:'json'};
 
 export type Value = string | number | boolean;
 export type Field = {id:string; label:string; value:Value; type?:'text'|'textarea'|'heading'|'image'|'date'|'number'|'email'|'url'|'select'|'checkbox'|'list'; selector?:string; hint?:string; options?:{value:string;label:string}[]; attribute?:string; eventKey?:string; suffix?:string};
@@ -64,6 +65,13 @@ export const pages:Page[]=[
   ]},
 ];
 pages[3].sections[3].fields=(['legalName','ico','dic','chair'] as const).map((key,i)=>text('organization.'+key,['Názov združenia','IČO','DIČ','Predseda združenia'][i],org.organization[key],`.organization-details > div:nth-child(${i+1}) dd`,'text'));
+const newsText=(key:string,label:string,value:string)=>text('news.'+key,label,value,`[data-news-field="${key}"]`);
+pages.push({id:'news',label:'Aktuality',path:'aktuality/',sections:[
+  {id:'intro',label:'Úvod aktualít',selector:'.news-intro',fields:[newsText('title','Nadpis',news.title),newsText('description','Úvodný text',news.description)]},
+  {id:'book',label:'Kniha Hviezdy',selector:'#hviezdy',note:'Nadpis, krátky text a fotografia sa používajú aj na úvodnej stránke.',fields:[newsText('book.title','Nadpis',news.book.title),newsText('book.summary','Krátke predstavenie',news.book.summary),newsText('book.description','Podrobnosti',news.book.description),newsText('book.price','Cena a doručenie',news.book.price),{...text('news.book.href','Odkaz na objednávku',news.book.href,'[data-news-order]','url'),attribute:'href'},...photo('news.book.photo',news.book.photo,'[data-news-photo]')]},
+  {id:'training',label:'Správa o školení Azora',selector:'#skolenie-azora',note:'Termín a stav prihlášok upravíte na stránke Azora v časti Termín a cena.',fields:[newsText('azor.title','Nadpis',news.azor.title),newsText('azor.summary','Krátke predstavenie',news.azor.summary)]},
+  {id:'archive',label:'Staršie pozvánky',selector:'#starsie-pozvanky',fields:[newsText('archive.title','Nadpis pozvánky',news.archive.title),newsText('archive.description','Text staršej pozvánky',news.archive.description)]},
+]});
 export const initialEvent={...azor.event,status:azor.event.status as 'open'|'closed'|'cancelled'|'unplanned'};
 export function defaultValues():Record<string,Value>{return Object.fromEntries(pages.flatMap(p=>p.sections.flatMap(s=>s.fields.map(f=>[f.id,f.value]))));}
 export function validateValue(field:Field,value:unknown):string {

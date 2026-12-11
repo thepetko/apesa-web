@@ -4,6 +4,7 @@ import WebsiteLayout from '../layouts/WebsiteLayout.astro';
 import Arrow from '../components/Arrow.astro';
 import AreaIcon from '../components/AreaIcon.astro';
 import EventSummary from '../components/EventSummary.astro';
+import HomeNews from '../components/HomeNews.astro';
 import { website, programHref, activityAreas, photos, contentImage, azorHeading } from '../data/website';
 ---
 <WebsiteLayout title={[website.hero.line1,website.hero.line2,website.hero.emphasis].join(' ')} description="Praktické vzdelávanie pre pedagógov, psychológov a pomáhajúce profesie. Spoznajte program Azor a vzdelávanie k vedeniu tínedžerských skupín.">
@@ -54,4 +55,5 @@ import { website, programHref, activityAreas, photos, contentImage, azorHeading 
     <div><h2 id="about-title">{website.about.title}</h2><p>{website.about.description}</p></div>
     <div class="home-activities"><h3>{website.about.activitiesLabel}</h3><ul role="list">{activityAreas.map(area => <li><a href={area.href}><AreaIcon name={area.icon} /><span>{area.label}</span><Arrow /></a></li>)}</ul></div>
   </section>
+  <HomeNews />
 </WebsiteLayout>

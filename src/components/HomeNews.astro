@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import Arrow from './Arrow.astro';
+import { base, news, contentImage, programHref } from '../data/website';
+---
+<section class="home-news concept-shell" id="aktuality" tabindex="-1" aria-labelledby="home-news-title">
+  <div><h2 id="home-news-title">Aktuality</h2><a class="text-link" href={base+'aktuality/'}>Všetky aktuality<Arrow /></a></div>
+  <div class="home-news-items">
+    <article><Image data-news-photo src={contentImage(news.book.photo.src)} alt={news.book.photo.alt} width={130} widths={[130,260]} sizes="130px" format="webp" loading="lazy" /><div><h3><a href={base+'aktuality/#hviezdy'} data-news-field="book.title">{news.book.title}</a></h3><p data-news-field="book.summary">{news.book.summary}</p></div></article>
+    <article><div><h3><a href={programHref('azor')} data-news-field="azor.title">{news.azor.title}</a></h3><p data-news-field="azor.summary">{news.azor.summary}</p></div></article>
+  </div>
+</section>

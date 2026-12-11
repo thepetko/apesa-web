@@ -1,0 +1,20 @@
+{
+  "title": "Aktuality",
+  "description": "Čo pripravujeme a do čoho sa môžete zapojiť.",
+  "book": {
+    "title": "Hviezdy — kniha, ktorá podporuje APESA",
+    "summary": "Kúpou knihy Karolíny Olíkovej podporíte aktivity nášho združenia.",
+    "description": "Autorkou knihy Hviezdy je Mgr. Karolína Olíková. Knihu si môžete objednať cez formulár a vybrať si aj venovanie od autorky.",
+    "price": "15 € vrátane doručenia",
+    "href": "https://forms.gle/kqVQR9vtNFUEJvA38",
+    "photo": { "src": "src/assets/hviezdy-karolina.png", "alt": "Karolína Olíková drží knihu Hviezdy. Pod fotografiou je predstavenie knihy a informácia o podpore združenia APESA." }
+  },
+  "azor": {
+    "title": "Školenie Azora v Bratislave",
+    "summary": "Dvojdňové praktické školenie pre odborníkov, ktorí chcú pracovať s programom Môj psík Azor dáva pozor!"
+  },
+  "archive": {
+    "title": "Zážitková skupina pre stredoškolákov",
+    "description": "Pozvánka na cyklus desiatich stretnutí v roku 2026. Prihlasovanie bolo do 1. marca 2026; túto pozvánku už neuvádzame ako otvorenú ponuku. O aktuálnych skupinách sa môžete informovať u APESA."
+  }
+}

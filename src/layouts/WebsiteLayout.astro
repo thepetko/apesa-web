@@ -8,6 +8,7 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo-original.png';
 import Arrow from '../components/Arrow.astro';
 import EventBehaviour from '../components/EventBehaviour.astro';
+import EmailChooser from '../components/EmailChooser.astro';
 import { organization } from '../data/website';
 import { base, siteNavigation, programHref, website } from '../data/website';
 interface Props { title: string; description: string; educationDetail?: boolean; showContact?: boolean; }
@@ -19,6 +20,7 @@ const shareImage = new URL(logo.src, Astro.site);
 <html lang="sk">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>if(new URLSearchParams(location.search).get('logo')==='biele')document.documentElement.dataset.logo='white';</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content={description} />
@@ -45,6 +47,7 @@ const shareImage = new URL(logo.src, Astro.site);
     FORM: Established-world extension, selected-b-2026-11-27. Úvod, dva programy a spoločná stránka združenia.
     FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md -->
     <EventBehaviour />
+    <svg width="0" height="0" aria-hidden="true" class="logo-filter"><defs><filter id="white-logo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 0 0 1 0" /></filter></defs></svg>
     <a class="skip-link" href="#hlavny-obsah">Preskočiť na obsah</a>
     <Header items={siteNavigation} homeHref={base} />
     <main id="hlavny-obsah" tabindex="-1"><slot />{showContact && <Contact compact={educationDetail} />}</main>
@@ -53,10 +56,11 @@ const shareImage = new URL(logo.src, Astro.site);
         <div class="footer-main">
           <a class="footer-brand" href={base} aria-label="APESA — úvod"><Image src={logo} alt="APESA, občianske združenie" width={140} widths={[140, 280]} sizes="140px" format="webp" loading="lazy" /></a>
           <nav aria-labelledby="footer-education"><h2 id="footer-education">Vzdelávanie</h2><a href={programHref('azor')}>Školenie Azora<Arrow /></a><a href={programHref('tinedzerske-skupiny')}>Tínedžerské skupiny<Arrow /></a></nav>
-          <nav aria-labelledby="footer-organization"><h2 id="footer-organization">Združenie</h2><a href={organization.calendar}>Kalendár aktivít<Arrow diagonal /></a><a href={website.about.transparency}>Transparentnosť a údaje<Arrow /></a></nav>
+          <nav aria-labelledby="footer-organization"><h2 id="footer-organization">Združenie</h2><a href={`${base}aktuality/`}>Aktuality<Arrow /></a><a href={organization.calendar}>Kalendár aktivít<Arrow diagonal /></a><a href={website.about.transparency}>Transparentnosť a údaje<Arrow /></a></nav>
         </div>
         <div class="footer-bottom"><p>{organization.legalName}<br />IČO: {organization.ico} · DIČ: {organization.dic}</p><p class="preview-note">Pracovný náhľad webu APESA.</p></div>
       </div>
     </footer>
+    <EmailChooser />
   </body>
 </html>

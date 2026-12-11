@@ -27,6 +27,7 @@ const heading = z.object({line:text,emphasis:text});
 const titleDescription = z.object({title:text,description:text});
 const training = z.object({title:text,text,audience:text,content:text,practice:text,author:text,authorBio:text,authorHref:url,programme:text,suitability:text,materials:text,licenseHref:url,support:text,equipment:z.array(text).min(1).max(20)});
 export const schemas = {
+  news: z.object({title:text,description:text,book:z.object({title:text,summary:text,description:text,price:text,href:url,photo}),azor:z.object({title:text,summary:text}),archive:titleDescription}),
   home: z.object({hero:z.object({line1:text,line2:text,emphasis:text,description:text}),homeOffer:z.object({title:text,azor:text,teens:text}),approach:titleDescription,photos:z.object({hero:photo,approach:photo})}),
   azor: z.object({heading,page:z.object({title:text,description:text,audience:text}),facts:z.array(z.object({label:text,value:text})).length(3),training,event:eventSchema,lead:text,photos:z.object({programme:photo,author:photo})}),
   teens: z.object({heading,title:text,status:text,lecturer:text,lecturerRole:text,lecturerBio:text,lead:text,description:text,photo,formats:z.array(z.object({id:z.enum(['webinar','workshop']),label:text,name:text,intent:text,content:text,description:text,topics:z.array(text)})).length(2)}).refine(v => new Set(v.formats.map(f=>f.id)).size === 2, 'Zachovajte jednu položku webinára a jednu workshopu.'),

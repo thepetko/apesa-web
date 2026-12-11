@@ -1,9 +1,11 @@
 # APESA — pracovný náhľad webu
 
-Štyri obsahové stránky v schválenom smere B a bezpečná ukážka úpravy obsahu.
+Päť obsahových stránok v schválenom smere B a bezpečná ukážka úpravy obsahu.
 
 - [Web](https://thepetko.github.io/apesa-web/)
 - [Vyskúšať editor s náhľadom](https://thepetko.github.io/apesa-web/editor/)
+- [Aktuality](https://thepetko.github.io/apesa-web/aktuality/)
+- [Porovnanie loga na bielej a modrej](https://thepetko.github.io/apesa-web/porovnanie-loga/)
 
 ## Ako vyskúšať editor
 

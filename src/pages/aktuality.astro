@@ -1,0 +1,18 @@
+---
+import WebsiteLayout from '../layouts/WebsiteLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Arrow from '../components/Arrow.astro';
+import EventSummary from '../components/EventSummary.astro';
+import { Image } from 'astro:assets';
+import { base, news, contentImage, programHref, emailLink } from '../data/website';
+---
+<WebsiteLayout title={news.title} description={news.description}>
+  <Breadcrumbs items={[{label:'Úvod',href:base},{label:'Aktuality',href:base+'aktuality/'}]} />
+  <section class="news-intro concept-shell"><h1 data-news-field="title">{news.title}</h1><p data-news-field="description">{news.description}</p></section>
+  <section class="news-feature concept-shell" id="hviezdy" tabindex="-1" aria-labelledby="book-title">
+    <figure><Image data-news-photo src={contentImage(news.book.photo.src)} alt={news.book.photo.alt} widths={[480,720,1000]} sizes="(max-width:760px) 100vw, 40vw" format="webp" loading="eager" /></figure>
+    <div><h2 id="book-title" data-news-field="book.title">{news.book.title}</h2><p class="news-lead" data-news-field="book.summary">{news.book.summary}</p><p data-news-field="book.description">{news.book.description}</p><p class="news-price" data-news-field="book.price">{news.book.price}</p><a class="concept-button" data-news-order href={news.book.href}>Objednať knihu<Arrow diagonal /></a><p class="action-note">Objednávka sa otvorí v Google formulári.</p></div>
+  </section>
+  <section class="news-training" id="skolenie-azora" tabindex="-1" aria-labelledby="news-azor-title"><div class="concept-shell"><h2 id="news-azor-title" data-news-field="azor.title">{news.azor.title}</h2><div><EventSummary /><p data-news-field="azor.summary">{news.azor.summary}</p><a class="text-link" href={programHref('azor')}>Pozrieť školenie a podmienky účasti<Arrow /></a></div></div></section>
+  <section class="news-archive concept-shell" id="starsie-pozvanky" aria-labelledby="archive-title"><h2 id="archive-title">Staršie pozvánky</h2><article><h3 data-news-field="archive.title">{news.archive.title}</h3><p data-news-field="archive.description">{news.archive.description}</p><a class="text-link" href={emailLink('Záujem o aktuálne tínedžerské skupiny')}>Informovať sa o skupinách<Arrow /></a></article></section>
+</WebsiteLayout>

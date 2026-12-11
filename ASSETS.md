@@ -1,5 +1,9 @@
 # Obrazové podklady návrhov A/B
 
+## Aktuality — 11. 12. 2026
+
+`src/assets/hviezdy-karolina.png`: pôvodný plagát knihy Hviezdy s fotografiou Karolíny Olíkovej, prevzatý zo stránky [Aktuality APESA](https://www.apesa.sk/aktuality). Súbor PNG 899 × 1285 px bol otvorený a vizuálne skontrolovaný. Používateľ povolil použitie podkladov z webu APESA. Astro vytvára lokálne responzívne WebP varianty pre úvod a Aktuality; text ponuky aj cena sú dostupné ako HTML. Biely variant loga v porovnávacom náhľade vzniká SVG filtrom pri vykreslení; pôvodný súbor loga sa nemení.
+
 ## Aktuálny web — vlastné fotografie, 9. 12. 2026
 
 Používateľ výslovne povolil použitie fotografií zo zdrojových webov a potvrdil aktuálnosť medailónov. Nasledujúce súbory boli otvorené a vizuálne skontrolované; načítavajú sa lokálne cez Astro Image. Žiadne viditeľné zdrojové titulky, iba vecné alt popisy a tento register.

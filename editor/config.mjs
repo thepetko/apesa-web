@@ -24,7 +24,7 @@ function fields(value, path='') {
     return {...field,widget:value.length>110||['description','content','practice','lecturerBio','authorBio'].includes(name)?'text':'string',...(pattern?{pattern}:{pattern:['.*\\S.*','Vyplňte text.']})};
   });
 }
-export const entries=[{name:'home',label:'Úvodná stránka',path:''},{name:'azor',label:'Azor — školenie a program',path:'vzdelavanie/azor/'},{name:'teens',label:'Tínedžerské vzdelávanie',path:'vzdelavanie/tinedzerske-skupiny/'},{name:'organization',label:'Kontakty a O APESA',path:'o-apesa/'}];
+export const entries=[{name:'news',label:'Aktuality',path:'aktuality/'},{name:'home',label:'Úvodná stránka',path:''},{name:'azor',label:'Azor — školenie a program',path:'vzdelavanie/azor/'},{name:'teens',label:'Tínedžerské vzdelávanie',path:'vzdelavanie/tinedzerske-skupiny/'},{name:'organization',label:'Kontakty a O APESA',path:'o-apesa/'}];
 export function editorConfig(origin,base) {
   return {load_config_file:false,backend:{name:'git-gateway'},local_backend:{url:'http://127.0.0.1:8081/api/v1'},locale:'sk',publish_mode:'simple',search:false,show_preview_links:false,
     media_folder:'src/assets',public_folder:'src/assets',display_url:origin+base,site_url:origin+base,logo:{src:origin+base+'favicon.png',show_in_header:true},
